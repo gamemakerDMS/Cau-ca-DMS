@@ -117,12 +117,6 @@ body.pc #joy{display:none!important}body.pc #bot #msg{display:block!important}
 #knob[data-ic]::before{margin:0;background:#3a2a10;vertical-align:middle}
 #intro .che button[data-ic]::before{display:block;margin:0 auto 6px;width:34px;height:34px}
 </style>
-<div id="intro" role="dialog" aria-label="Ao Quê Câu Cá"><div class="khung">
-<svg viewBox="0 0 180 44" aria-hidden="true"><path d="M20 38Q70 4 140 8"/><path d="M140 8v20"/><path d="M140 28q0 7-6 6"/><path d="M10 40q20-5 40 0t40 0t40 0t40 0"/></svg>
-<h1>Ao Quê Câu Cá</h1><p>Một buổi chiều bên bờ nước</p>
-<p id="intai">Đang tải…</p><div id="in2" hidden><p>Bạn chơi trên thiết bị nào?</p><div class="che"><button data-che="pc">Máy tính<small>Bàn phím và chuột</small></button><button data-che="mobile">Điện thoại<small>Chạm và vuốt</small></button></div></div>
-<div id="in3" hidden><p>Chọn mức đồ họa</p><div class="che"><button data-dh="yeu">Yếu<small>Máy cũ, chạy mượt</small></button><button data-dh="thuong">Thường<small>Cân bằng</small></button><button data-dh="cao">Cao<small>Đẹp và thật hơn</small></button><button data-dh="sieu">Siêu cao<small>Cần máy mạnh</small></button></div><button id="inBack">‹ Quay lại</button></div>
-</div></div>
 <div id="phim"><kbd>Space</kbd> ngồi, quăng (giữ), giật<br><kbd>W A S D</kbd> / mũi tên: dìu cá, lái thuyền<br><kbd>Q</kbd> <kbd>E</kbd> / lăn chuột: nới, siết drag<br>Kéo chuột: nhìn quanh<br><kbd>V</kbd> góc nhìn · <kbd>L</kbd> thuyền · <kbd>F</kbd> gác cần<br><kbd>B</kbd> mồi · <kbd>M</kbd> trộn · <kbd>R</kbd> cần · <kbd>G</kbd> đồ câu<br><kbd>C</kbd> phụ kiện · <kbd>J</kbd> sổ cá · <kbd>Esc</kbd> đóng</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -1853,29 +1847,21 @@ const m=sc.userData.dat;m.map=cao?hatNen():null;m.bumpMap=cao?hatNen():null;m.bu
 if(d.co){taoCo();coBo.count=Math.min(d.co,coBo.userData.max)}if(coBo)coBo.visible=d.co>0;
 sc.traverse(o=>{if(o.material)for(const x of[].concat(o.material))x.needsUpdate=true});resize()}
 /* màn mở đầu, chọn chế độ, phím tắt cho máy tính */
-{const intro=$('intro'),PHIM={KeyV:'bView',KeyL:'bDrive',KeyF:'dRest',KeyB:'dBait',KeyM:'bMix',KeyR:'bShop',KeyG:'bGear',KeyC:'bPk',KeyJ:'bBook'};
+{const PHIM={KeyV:'bView',KeyL:'bDrive',KeyF:'dRest',KeyB:'dBait',KeyM:'bMix',KeyR:'bShop',KeyG:'bGear',KeyC:'bPk',KeyJ:'bBook'};
 const nut=document.createElement('button');nut.id='bChe';$('tools').append(nut);
 const datChe=m=>{S.che=m;save();document.body.classList.toggle('pc',m=='pc');resize();nut.textContent=m=='pc'?'🖥 Máy tính':'📱 Điện thoại'};
-nut.onclick=()=>datChe(S.che=='pc'?'mobile':'pc');datChe(S.che||'mobile');
-/* intro che kín game; hiện phần chọn khi game đã vẽ xong, tối thiểu 1 giây, tối đa 5 giây */
-let xong=false;const moChon=()=>{if(xong)return;xong=true;$('intai').hidden=true;$('in2').hidden=false;intro.querySelector(`[data-che="${matchMedia('(pointer:fine)').matches?'pc':'mobile'}"]`).focus()};
-requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(moChon,Math.max(0,1000-performance.now())))));
-setTimeout(moChon,Math.max(0,5000-performance.now()));
-intro.querySelectorAll('[data-che]').forEach(b=>b.onclick=()=>{if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}loadSfx();datChe(b.dataset.che);$('in2').hidden=true;$('in3').hidden=false;intro.querySelector(`[data-dh="${S.dh||'thuong'}"]`).focus()});
+nut.onclick=()=>datChe(S.che=='pc'?'mobile':'pc');datChe(S.che||(matchMedia('(pointer:fine)').matches?'pc':'mobile'));
 const nutDH=document.createElement('button');nutDH.id='bDH';$('tools').append(nutDH);
 const chonDH=k=>{S.dh=k;save();datDH(k);nutDH.textContent='🖼 Đồ họa: '+DH[k].n};
 nutDH.onclick=()=>{const k=Object.keys(DH);chonDH(k[(k.indexOf(S.dh)+1)%k.length])};
-chonDH(DH[S.dh]?S.dh:'thuong');
-$('inBack').onclick=()=>{$('in3').hidden=true;$('in2').hidden=false;intro.querySelector(`[data-che="${S.che}"]`).focus()};
-intro.querySelectorAll('[data-dh]').forEach(b=>b.onclick=()=>{chonDH(b.dataset.dh);b.blur();intro.hidden=true});
-/* đang ở màn mở đầu thì không cho phím lọt vào game */
-addEventListener('keydown',e=>{if(!intro.hidden){e.stopPropagation();return}
+chonDH(S.dh=='yeu'?'yeu':'thuong');
+addEventListener('keydown',e=>{
  if(S.che!='pc'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.code=='Escape'){const b=!$('ov').hidden&&$('ok');if(b)b.click();return}
  if(!$('ov').hidden||!$('mix').hidden)return;
  if((e.code=='KeyQ'||e.code=='KeyE')&&!$('drag').hidden){setDrag(e.code=='KeyE'?1:-1);return}
  const b=PHIM[e.code]&&$(PHIM[e.code]);if(b&&!b.disabled)b.click()},true);
-addEventListener('keyup',e=>{if(!intro.hidden)e.stopPropagation()},true);
+addEventListener('keyup',e=>{},true);
 $('g').addEventListener('wheel',e=>{if(S.che=='pc'&&!$('drag').hidden){e.preventDefault();setDrag(e.deltaY<0?1:-1)}},{passive:false})}
 
 /* bộ hình nét vẽ riêng thay cho emoji (24x24) */
