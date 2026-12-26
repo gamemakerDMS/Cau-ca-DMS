@@ -117,18 +117,14 @@ body.pc #joy{display:none!important}body.pc #bot #msg{display:block!important}
 #knob[data-ic]::before{margin:0;background:#3a2a10;vertical-align:middle}
 #intro .che button[data-ic]::before{display:block;margin:0 auto 6px;width:34px;height:34px}
 </style>
+<div id="intro" role="dialog" aria-label="Ao Quê Câu Cá"><div class="khung">
+<svg viewBox="0 0 180 44" aria-hidden="true"><path d="M20 38Q70 4 140 8"/><path d="M140 8v20"/><path d="M140 28q0 7-6 6"/><path d="M10 40q20-5 40 0t40 0t40 0t40 0"/></svg>
+<h1>Ao Quê Câu Cá</h1><p>Một buổi chiều bên bờ nước</p>
+<p id="intai">Đang tải…</p><div id="in2" hidden><p>Bạn chơi trên thiết bị nào?</p><div class="che"><button data-che="pc">Máy tính<small>Bàn phím và chuột</small></button><button data-che="mobile">Điện thoại<small>Chạm và vuốt</small></button></div></div>
+<div id="in3" hidden><p>Chọn mức đồ họa</p><div class="che"><button data-dh="yeu">Yếu<small>Máy cũ, chạy mượt</small></button><button data-dh="thuong">Thường<small>Cân bằng</small></button><button data-dh="cao">Cao<small>Đẹp và thật hơn</small></button><button data-dh="sieu">Siêu cao<small>Cần máy mạnh</small></button></div><button id="inBack">‹ Quay lại</button></div>
+</div></div>
 <div id="phim"><kbd>Space</kbd> ngồi, quăng (giữ), giật<br><kbd>W A S D</kbd> / mũi tên: dìu cá, lái thuyền<br><kbd>Q</kbd> <kbd>E</kbd> / lăn chuột: nới, siết drag<br>Kéo chuột: nhìn quanh<br><kbd>V</kbd> góc nhìn · <kbd>L</kbd> thuyền · <kbd>F</kbd> gác cần<br><kbd>B</kbd> mồi · <kbd>M</kbd> trộn · <kbd>R</kbd> cần · <kbd>G</kbd> đồ câu<br><kbd>C</kbd> phụ kiện · <kbd>J</kbd> sổ cá · <kbd>Esc</kbd> đóng</div>
-<script>
-addEventListener('error',e=>{const t=e.target;if(t&&t!==window&&t.tagName!='SCRIPT')return;
- let m=t&&t.tagName=='SCRIPT'?'Không tải được thư viện 3D (mạng hoặc trình chặn quảng cáo).':(e.message||'Lỗi không rõ')+' (dòng '+e.lineno+')';
- if(/WebGL/i.test(m))m='Trình duyệt không mở được đồ họa 3D (WebGL).\nHãy tắt hẳn Chrome rồi mở lại. Nếu vẫn vậy: Cài đặt > Hệ thống > bật "Sử dụng chế độ tăng tốc đồ họa".\n\n'+m;
- let d=document.getElementById('loi');if(d)return;d=document.createElement('div');d.id='loi';d.textContent=m;
- d.style.cssText='position:fixed;left:5%;right:5%;top:35%;z-index:9999;padding:16px;background:#fff;color:#900;border:3px solid #c00;border-radius:10px;font:16px/1.5 sans-serif;white-space:pre-wrap';
- document.body.append(d)},true);
-{const g=document.createElement('canvas').getContext('webgl');if(g){const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}
- else if(!document.createElement('canvas').getContext('webgl2'))dispatchEvent(new ErrorEvent('error',{message:'WebGL bị tắt hoặc đang lỗi'}))}
-</script>
-<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 if(!window.THREE){$('msg').textContent='Không tải được thư viện 3D. Hãy kiểm tra mạng rồi tải lại trang.';throw 0}
@@ -352,10 +348,6 @@ const hand=V(.19,hipY+.22,hz-.36);
 for(const s of[-1,1]){const sh=V(s*.22,hipY+.47,hz-.03),h=s>0?hand:V(.08,hipY+.16,hz-.33),el=V(s*.3,hipY+.2,hz-.1);limb(sh,el,.07,.055,shirt,g);limb(el,h,.052,.04,shirt,g);ball(.05,gloveM,h.x,h.y,h.z,g);for(let k=-1;k<2;k++)ball(.013,skin,h.x+k*.022,h.y+.006,h.z-.047,g)}
 g.position.set(0,.385,sit?1.25:.55);g.userData={head,hand};sc.add(g);return g}
 const stand=person(false),sitter=person(true);stand.position.x=.75;sitter.visible=false;
-/* dữ liệu lưu cũ có thể trỏ tới món không còn tồn tại */
-if(!Array.isArray(S.own))S.own=[0,3,7];
-if(!RODS[S.rod])S.rod=3;if(!S.own.includes(S.rod))S.own.push(S.rod);
-for(const k of['line','hook'])if(!GEAR[k].l[S.gear[k]])S.gear[k]=0;
 const rodM=M(RODS[S.rod].col,{roughness:.4});
 const rodSegs=[...Array(12)].map((_,i)=>{const g=new T.CylinderGeometry(.027-.0019*(i+1),.027-.0019*i,1,18,1,true),u=g.attributes.uv;for(let k=0;k<u.count;k++)u.setY(k,(i+u.getY(k))/12);return mesh(g,rodM)});
 const hands=new T.Group();sc.add(hands);const lh=new T.Group();sc.add(lh);
@@ -1861,21 +1853,29 @@ const m=sc.userData.dat;m.map=cao?hatNen():null;m.bumpMap=cao?hatNen():null;m.bu
 if(d.co){taoCo();coBo.count=Math.min(d.co,coBo.userData.max)}if(coBo)coBo.visible=d.co>0;
 sc.traverse(o=>{if(o.material)for(const x of[].concat(o.material))x.needsUpdate=true});resize()}
 /* màn mở đầu, chọn chế độ, phím tắt cho máy tính */
-{const PHIM={KeyV:'bView',KeyL:'bDrive',KeyF:'dRest',KeyB:'dBait',KeyM:'bMix',KeyR:'bShop',KeyG:'bGear',KeyC:'bPk',KeyJ:'bBook'};
+{const intro=$('intro'),PHIM={KeyV:'bView',KeyL:'bDrive',KeyF:'dRest',KeyB:'dBait',KeyM:'bMix',KeyR:'bShop',KeyG:'bGear',KeyC:'bPk',KeyJ:'bBook'};
 const nut=document.createElement('button');nut.id='bChe';$('tools').append(nut);
 const datChe=m=>{S.che=m;save();document.body.classList.toggle('pc',m=='pc');resize();nut.textContent=m=='pc'?'🖥 Máy tính':'📱 Điện thoại'};
-nut.onclick=()=>datChe(S.che=='pc'?'mobile':'pc');datChe(S.che||(matchMedia('(pointer:fine)').matches?'pc':'mobile'));
+nut.onclick=()=>datChe(S.che=='pc'?'mobile':'pc');datChe(S.che||'mobile');
+/* intro che kín game; hiện phần chọn khi game đã vẽ xong, tối thiểu 1 giây, tối đa 5 giây */
+let xong=false;const moChon=()=>{if(xong)return;xong=true;$('intai').hidden=true;$('in2').hidden=false;intro.querySelector(`[data-che="${matchMedia('(pointer:fine)').matches?'pc':'mobile'}"]`).focus()};
+requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(moChon,Math.max(0,1000-performance.now())))));
+setTimeout(moChon,Math.max(0,5000-performance.now()));
+intro.querySelectorAll('[data-che]').forEach(b=>b.onclick=()=>{if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}loadSfx();datChe(b.dataset.che);$('in2').hidden=true;$('in3').hidden=false;intro.querySelector(`[data-dh="${S.dh||'thuong'}"]`).focus()});
 const nutDH=document.createElement('button');nutDH.id='bDH';$('tools').append(nutDH);
 const chonDH=k=>{S.dh=k;save();datDH(k);nutDH.textContent='🖼 Đồ họa: '+DH[k].n};
 nutDH.onclick=()=>{const k=Object.keys(DH);chonDH(k[(k.indexOf(S.dh)+1)%k.length])};
-chonDH(S.dh=='yeu'?'yeu':'thuong');
-addEventListener('keydown',e=>{
+chonDH(DH[S.dh]?S.dh:'thuong');
+$('inBack').onclick=()=>{$('in3').hidden=true;$('in2').hidden=false;intro.querySelector(`[data-che="${S.che}"]`).focus()};
+intro.querySelectorAll('[data-dh]').forEach(b=>b.onclick=()=>{chonDH(b.dataset.dh);b.blur();intro.hidden=true});
+/* đang ở màn mở đầu thì không cho phím lọt vào game */
+addEventListener('keydown',e=>{if(!intro.hidden){e.stopPropagation();return}
  if(S.che!='pc'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.code=='Escape'){const b=!$('ov').hidden&&$('ok');if(b)b.click();return}
  if(!$('ov').hidden||!$('mix').hidden)return;
  if((e.code=='KeyQ'||e.code=='KeyE')&&!$('drag').hidden){setDrag(e.code=='KeyE'?1:-1);return}
  const b=PHIM[e.code]&&$(PHIM[e.code]);if(b&&!b.disabled)b.click()},true);
-addEventListener('keyup',e=>{},true);
+addEventListener('keyup',e=>{if(!intro.hidden)e.stopPropagation()},true);
 $('g').addEventListener('wheel',e=>{if(S.che=='pc'&&!$('drag').hidden){e.preventDefault();setDrag(e.deltaY<0?1:-1)}},{passive:false})}
 
 /* bộ hình nét vẽ riêng thay cho emoji (24x24) */
