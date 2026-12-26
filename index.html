@@ -118,7 +118,17 @@ body.pc #joy{display:none!important}body.pc #bot #msg{display:block!important}
 #intro .che button[data-ic]::before{display:block;margin:0 auto 6px;width:34px;height:34px}
 </style>
 <div id="phim"><kbd>Space</kbd> ngồi, quăng (giữ), giật<br><kbd>W A S D</kbd> / mũi tên: dìu cá, lái thuyền<br><kbd>Q</kbd> <kbd>E</kbd> / lăn chuột: nới, siết drag<br>Kéo chuột: nhìn quanh<br><kbd>V</kbd> góc nhìn · <kbd>L</kbd> thuyền · <kbd>F</kbd> gác cần<br><kbd>B</kbd> mồi · <kbd>M</kbd> trộn · <kbd>R</kbd> cần · <kbd>G</kbd> đồ câu<br><kbd>C</kbd> phụ kiện · <kbd>J</kbd> sổ cá · <kbd>Esc</kbd> đóng</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+addEventListener('error',e=>{const t=e.target;if(t&&t!==window&&t.tagName!='SCRIPT')return;
+ let m=t&&t.tagName=='SCRIPT'?'Không tải được thư viện 3D (mạng hoặc trình chặn quảng cáo).':(e.message||'Lỗi không rõ')+' (dòng '+e.lineno+')';
+ if(/WebGL/i.test(m))m='Trình duyệt không mở được đồ họa 3D (WebGL).\nHãy tắt hẳn Chrome rồi mở lại. Nếu vẫn vậy: Cài đặt > Hệ thống > bật "Sử dụng chế độ tăng tốc đồ họa".\n\n'+m;
+ let d=document.getElementById('loi');if(d)return;d=document.createElement('div');d.id='loi';d.textContent=m;
+ d.style.cssText='position:fixed;left:5%;right:5%;top:35%;z-index:9999;padding:16px;background:#fff;color:#900;border:3px solid #c00;border-radius:10px;font:16px/1.5 sans-serif;white-space:pre-wrap';
+ document.body.append(d)},true);
+{const g=document.createElement('canvas').getContext('webgl');if(g){const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}
+ else if(!document.createElement('canvas').getContext('webgl2'))dispatchEvent(new ErrorEvent('error',{message:'WebGL bị tắt hoặc đang lỗi'}))}
+</script>
+<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 if(!window.THREE){$('msg').textContent='Không tải được thư viện 3D. Hãy kiểm tra mạng rồi tải lại trang.';throw 0}
