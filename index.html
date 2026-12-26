@@ -352,6 +352,10 @@ const hand=V(.19,hipY+.22,hz-.36);
 for(const s of[-1,1]){const sh=V(s*.22,hipY+.47,hz-.03),h=s>0?hand:V(.08,hipY+.16,hz-.33),el=V(s*.3,hipY+.2,hz-.1);limb(sh,el,.07,.055,shirt,g);limb(el,h,.052,.04,shirt,g);ball(.05,gloveM,h.x,h.y,h.z,g);for(let k=-1;k<2;k++)ball(.013,skin,h.x+k*.022,h.y+.006,h.z-.047,g)}
 g.position.set(0,.385,sit?1.25:.55);g.userData={head,hand};sc.add(g);return g}
 const stand=person(false),sitter=person(true);stand.position.x=.75;sitter.visible=false;
+/* dữ liệu lưu cũ có thể trỏ tới món không còn tồn tại */
+if(!Array.isArray(S.own))S.own=[0,3,7];
+if(!RODS[S.rod])S.rod=3;if(!S.own.includes(S.rod))S.own.push(S.rod);
+for(const k of['line','hook'])if(!GEAR[k].l[S.gear[k]])S.gear[k]=0;
 const rodM=M(RODS[S.rod].col,{roughness:.4});
 const rodSegs=[...Array(12)].map((_,i)=>{const g=new T.CylinderGeometry(.027-.0019*(i+1),.027-.0019*i,1,18,1,true),u=g.attributes.uv;for(let k=0;k<u.count;k++)u.setY(k,(i+u.getY(k))/12);return mesh(g,rodM)});
 const hands=new T.Group();sc.add(hands);const lh=new T.Group();sc.add(lh);
