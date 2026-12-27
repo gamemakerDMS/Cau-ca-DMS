@@ -385,7 +385,7 @@ function tayNam(g,h,side){const P=(a,r,z)=>V(h.x+side*Math.cos(a)*r,h.y+Math.sin
  for(let k=0;k<4;k++){const z=(k-1.5)*.0215,q=[P(.55,.042,z),P(1.65,.042,z),P(2.85,.038,z),P(3.95,.033,z)],r=k==3?.0088:.0105;
   for(let j=0;j<3;j++){limb(q[j],q[j+1],r*(1-j*.1),r*(.9-j*.1),j?skin:gloveM,g);ball(r*(1-j*.1),j?skin:gloveM,q[j].x,q[j].y,q[j].z,g)}ball(r*.72,skin,q[3].x,q[3].y,q[3].z,g)}
  const t=[P(-.35,.04,.035),P(1,.045,-.005),P(1.75,.037,-.045)];limb(t[0],t[1],.016,.0125,gloveM,g);limb(t[1],t[2],.012,.009,skin,g);ball(.0125,gloveM,t[1].x,t[1].y,t[1].z,g);ball(.0092,skin,t[2].x,t[2].y,t[2].z,g)}
-function person(sit){const g=new T.Group(),hipY=sit?.55:.82,hz=sit?.04:0;
+function person(sit,khongTay){const g=new T.Group(),hipY=sit?.55:.82,hz=sit?.04:0;
 for(const s of[-1,1]){const hip=V(s*.12,hipY,hz),knee=sit?V(s*.17,.56,-.42):V(s*.13,.43,0),foot=sit?V(s*.18,.07,-.48):V(s*.14,.05,0);
 limb(hip,knee,.1,.075,pants,g);limb(knee,foot,.072,.05,pants,g);box(.12,.1,.22,gloveM,foot.x,.05,foot.z-.05,g)}
 limb(V(0,hipY+.06,hz),V(0,hipY+.5,hz-.04),.17,.19,shirt,g);
@@ -395,7 +395,7 @@ limb(V(0,hipY+.1,hz-.006),V(0,hipY+.4,hz-.034),.19,.202,vestM,g);
 for(const sx of[-1,1]){box(.1,.085,.03,vestM,sx*.085,hipY+.18,hz-.205,g);box(.1,.012,.034,gloveM,sx*.085,hipY+.222,hz-.206,g);box(.075,.06,.026,vestM,sx*.085,hipY+.33,hz-.222,g)}
 box(.012,.32,.012,gloveM,0,hipY+.26,hz-.217,g);
 const hand=V(.19,hipY+.22,hz-.36);
-for(const s of[-1,1]){const sh=V(s*.22,hipY+.47,hz-.03),h=s>0?hand:V(.08,hipY+.16,hz-.33),el=V(s*.3,hipY+.2,hz-.1);limb(sh,el,.07,.055,shirt,g);limb(el,h,.052,.04,shirt,g);tayNam(g,h,s)}
+for(const s of khongTay?[]:[-1,1]){const sh=V(s*.22,hipY+.47,hz-.03),h=s>0?hand:V(.08,hipY+.16,hz-.33),el=V(s*.3,hipY+.2,hz-.1);limb(sh,el,.07,.055,shirt,g);limb(el,h,.052,.04,shirt,g);tayNam(g,h,s)}
 g.position.set(0,.385,sit?1.25:.55);g.userData={head,hand};sc.add(g);return g}
 const stand=person(false),sitter=person(true);stand.position.x=.75;sitter.visible=false;
 const rodM=M(RODS[S.rod].col,{roughness:.4});
@@ -2119,13 +2119,13 @@ const css=el('style',`
 #phong{position:fixed;right:10px;top:70px;z-index:5;width:min(300px,72vw);max-height:62vh;overflow:auto;padding:12px;border-radius:16px;background:linear-gradient(#0f1c3df0,#080d20f0);border:1px solid #d9bd7c;box-shadow:0 0 22px #ffc85c33;color:#f6ecd2;font:15px/1.4 'EB Garamond','Times New Roman',serif}
 #phong button{font-size:14px;padding:5px 10px;margin:2px}#phong .dau,#phong .hang{display:flex;justify-content:space-between;align-items:center;gap:6px}#phong .dau b{font-size:21px;letter-spacing:2px;color:#ffe9b0}
 #phong .gio{font-size:30px;text-align:center;color:#ffe9b0}#phong .log{max-height:90px;overflow:auto;margin:6px 0;opacity:.9}#phong input{box-sizing:border-box;width:100%;padding:8px;border-radius:9px;border:1px solid #d9bd7c88;background:#0005;color:#fff}
-body.thu #phong>:not(.dau):not(.gio){display:none}`,document.head);
+body.thu #phong>:not(.dau):not(.gio):not(.ds){display:none}@media(min-width:900px){#phong{right:130px}}`,document.head);
 const sanh=el('div','',document.body);sanh.id='sanh';sanh.hidden=true;
 sanh.innerHTML='<i class="trang"></i><div class="khung"><h1>Hội Câu Ao Quê</h1><p>Trời đẹp, rủ bạn ra ao ngồi câu cạnh nhau</p><input id="oTen" maxlength="16" placeholder="Tên của bạn" style="max-width:320px;margin-top:10px"><div class="the"><div class="o"><h3>Mở hội</h3><p>Tạo phòng và gửi mã cho bạn bè</p><button id="oTao" class="chinh">Tạo phòng</button></div><div class="o"><h3>Đi hội</h3><input id="oMa" inputmode="numeric" maxlength="4" placeholder="Mã 4 số"><button id="oVao" class="chinh">Vào phòng</button></div></div><p id="oBao"></p><div class="o" id="oBXH" hidden></div><button id="oBang">Bảng vàng</button><button id="oDong">Về ao một mình</button></div>';
 const kq=el('div','',document.body);kq.id='thiKQ';kq.hidden=true;
 const hop=el('div','',document.body);hop.id='phong';hop.hidden=true;
 const dau=el('div','',hop);dau.className='dau';const tieu=el('b','',dau),nhom=el('span','',dau),nutChep=el('button','Chép mã',nhom),nutThu=el('button','Chat',nhom),nutRa=el('button','Rời',nhom);
-const gio=el('div','',hop);gio.className='gio';const ds=el('div','',hop),nutThi=el('button','Mở hội thi 5 phút (nếu thích)',hop);nutThi.className='chinh';
+const gio=el('div','',hop);gio.className='gio';const ds=el('div','',hop);ds.className='ds';const nutThi=el('button','Mở hội thi 5 phút (nếu thích)',hop);nutThi.className='chinh';
 const cx=el('div','',hop),log=el('div','',hop);log.className='log';
 for(const[nhan,s]of[['Vỗ tay','vỗ tay'],['Thả đèn','thả đèn trời'],['Pháo hoa','bắn pháo hoa'],['Cười','cười nghiêng ngả']])el('button',nhan,cx).onclick=()=>{phat({t:'vui',s});vui('Bạn',s)};
 const go=el('input','',hop);go.placeholder='Nhắn gì đó rồi bấm Enter';go.maxLength=120;
@@ -2158,7 +2158,9 @@ function demGio(){const con=Math.max(0,Math.ceil((het-Date.now())/1000));gio.tex
 nutThi.onclick=()=>{if(!chu||het)return;phat({t:'thi',s:300});batThi(300)};
 
 /* người chơi khác ngồi hai bên mình */
-const CHO=()=>cam.aspect<1?[[.85,-2],[-.85,-2],[1.9,-4.2],[-1.9,-4.2],[0,-6]]:[[1.45,-.9],[-1.45,-.9],[3.2,-2.4],[-3.2,-2.4],[0,-4.6]];
+const HANG=[0,1,-1,2,-2];let ghe=0; /* vị trí trên cầu của từng ghế, ai cũng thấy giống nhau */
+const choCua=g=>{const d=HANG[g]-HANG[ghe],k=Math.min(3,Math.abs(d)-1),h=Math.sign(d),doc=cam.aspect<1;return[h*(doc?[.85,1.9,2.6,3.3]:[1.45,3,4.2,5.4])[k],(doc?[-2,-4.2,-6,-7.8]:[-.9,-2.4,-4,-5.5])[k]]};
+const chonGhe=()=>{const co=new Set([...nguoi.values()].map(p=>p.ghe));return[1,2,3,4].find(g=>!co.has(g))??-1};
 const cau=new T.Group();cau.visible=false;sc.add(cau);
 const vl=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.8,...o}),hinh=(g,m,cha,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);cha.add(o);return o};
 /* mỗi người một sàn câu gỗ ngay trên mặt ao */
@@ -2170,56 +2172,79 @@ const TRUC=new T.Vector3(0,1,0),doan=(o,a,b)=>{const d=b.clone().sub(a);o.positi
 const VIEC={stand:'đang đứng chơi',sit:'đang ngồi nghỉ',ready:'đang chuẩn bị',mix:'đang trộn mồi',bait:'đang móc mồi vào lưỡi',charge:'đang vung cần',fly:'đang quăng',wait:'đang chờ cá',nibble:'cá đang rỉa!',strike:'phao chìm, giật!',fight:'đang dìu cá!',show:'vừa bắt được cá!',drive:'đang lái thuyền'};
 
 function them(id,n){if(nguoi.has(id)||nguoi.size>=5)return;
- const nhom=new T.Group();cau.add(nhom);san(nhom);const g=person(true);sc.remove(g);g.visible=true;g.position.set(0,.385,1.25);nhom.add(g);
- const mCan=vl(0xb8893c,{roughness:.35}),khuc=[...Array(9)].map((_,i)=>hinh(new T.CylinderGeometry(.022-.002*(i+1),.022-.002*i,1,8),mCan,nhom));
+ const nhom=new T.Group();cau.add(nhom);san(nhom);
+ const nguoiNgoi=person(true,true),nguoiDung=person(false,true);for(const g of[nguoiNgoi,nguoiDung]){sc.remove(g);g.position.set(0,.385,1.25);g.userData.head.rotation.order='YXZ';g.userData.head.visible=true;nhom.add(g)}nguoiNgoi.visible=true;nguoiDung.visible=false;
+ /* hai tay dựng riêng để cử động theo đúng tay của người chơi */
+ const tay=[0,1].map(()=>({tren:hinh(new T.CylinderGeometry(.055,.07,1,8),shirt,nhom),duoi:hinh(new T.CylinderGeometry(.04,.052,1,8),shirt,nhom),ban:hinh(new T.SphereGeometry(.055,10,8),gloveM,nhom)}));
+ const mCan=vl(0xb8893c,{roughness:.35}),khuc=[...Array(10)].map((_,i)=>hinh(new T.CylinderGeometry(.04-.0033*(i+1),.04-.0033*i,1,8),mCan,nhom));
+ const may=new T.Group();nhom.add(may);const mMay=vl(0xb3201c,{metalness:.5,roughness:.35});hinh(new T.CylinderGeometry(.075,.075,.09,14),mMay,may).rotation.z=1.5708;const quayM=new T.Group();may.add(quayM);hinh(new T.BoxGeometry(.02,.17,.02),vl(0xc9d0d6,{metalness:.8}),quayM,.07,0,0);hinh(new T.SphereGeometry(.025,8,6),vl(0x1c1d20),quayM,.09,.085,0);
  const dg=new T.BufferGeometry();dg.setAttribute('position',new T.BufferAttribute(new Float32Array(60),3));
- const day=new T.Line(dg,new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.8}));day.frustumCulled=false;nhom.add(day);
- const phaoB=new T.Group();nhom.add(phaoB);hinh(new T.CylinderGeometry(.012,.012,.3,6),vl(0xe0241a,{emissive:0x701008}),phaoB,0,.16,0);hinh(new T.SphereGeometry(.05,10,8),vl(0xffd23a,{emissive:0x604800}),phaoB,0,0,0);
- const moiGia=new T.Group();nhom.add(moiGia);hinh(new T.SphereGeometry(.07,10,8),vl(0x5fd83a,{emissive:0x1a5008}),moiGia).scale.set(.8,.7,1.6);for(const a of[-.05,.05]){hinh(new T.SphereGeometry(.018,6,6),vl(0x111111),moiGia,a,.04,-.07);hinh(new T.BoxGeometry(.02,.01,.14),vl(0xf0c020),moiGia,a,-.02,.14)}
+ const day=new T.Line(dg,new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.85}));day.frustumCulled=false;nhom.add(day);
+ const phaoB=new T.Group();nhom.add(phaoB);phaoB.scale.setScalar(2.4);hinh(new T.CylinderGeometry(.012,.012,.3,6),vl(0xe0241a,{emissive:0x701008}),phaoB,0,.16,0);hinh(new T.SphereGeometry(.05,10,8),vl(0xffd23a,{emissive:0x604800}),phaoB,0,0,0);
+ const moiGia=new T.Group();nhom.add(moiGia);moiGia.scale.setScalar(2);hinh(new T.SphereGeometry(.07,10,8),vl(0x5fd83a,{emissive:0x1a5008}),moiGia).scale.set(.8,.7,1.6);for(const a of[-.05,.05]){hinh(new T.SphereGeometry(.018,6,6),vl(0x111111),moiGia,a,.04,-.07);hinh(new T.BoxGeometry(.02,.01,.14),vl(0xf0c020),moiGia,a,-.02,.14)}
  const vien=hinh(new T.SphereGeometry(.045,10,8),vl(0xf4828a,{emissive:0x501820}),nhom);
  const bo_=chair.clone();bo_.visible=true;nhom.add(bo_);const thauB=bowlG.clone();thauB.visible=true;nhom.add(thauB);
- const thau=new T.Group();thau.position.copy(BOWL);nhom.add(thau);
- const muong=new T.Group();thau.add(muong);hinh(new T.CylinderGeometry(.009,.009,.2,6),vl(0x8a5a32),muong,.02,.09,0).rotation.z=.35;hinh(new T.SphereGeometry(.035,8,8),vl(0xd9a577),muong,-.02,.18,0);
+ const goi_=new T.Group();nhom.add(goi_);hinh(new T.BoxGeometry(.11,.15,.06),vl(0xd9b06a),goi_);hinh(new T.BoxGeometry(.112,.05,.062),vl(0x2a7a3a),goi_,0,.01,0);
+ const muong=new T.Group();muong.position.copy(BOWL);nhom.add(muong);hinh(new T.SphereGeometry(.03,8,8),vl(0xd9a577),muong,.06,.05,0);
  const bien=bangTen();bien.position.set(0,2.02,1.25);nhom.add(bien);
- const nghi={tip:V(.2,2.3,-1.6),end:V(.2,1.4,-1.6)};
- nguoi.set(id,{n,viec:'',nhom,g,mCan,khuc,day,phaoB,moiGia,vien,thau,muong,bien,st:'ready',lure:0,tip:nghi.tip.clone(),end:nghi.end.clone(),dTip:nghi.tip,dEnd:nghi.end,ca:null,caDen:0,cu:''});xep()}
+ const moc=()=>({tip:V(.2,2.3,-1.6),giua:V(.2,1.75,-.3),end:V(.2,1.4,-1.6),h:V(.19,1.16,.93),l:V(-.1,1.1,.85)});
+ nguoi.set(id,{n,ghe:-1,cho:null,viec:'',nhom,nguoiNgoi,nguoiDung,tay,mCan,khuc,may,mMay,quayM,day,phaoB,moiGia,vien,goi_,muong,bien,st:'ready',luc:0,lure:0,dai:0,dung:0,yaw:0,pitch:0,dy:0,dp:0,cur:moc(),den:moc(),ca:null,caDen:0,caId:'',cu:''});xep()}
 function bo(id){const p=nguoi.get(id);if(!p)return;cau.remove(p.nhom);nguoi.delete(id);xep()}
-function xep(){let i=0;const c=CHO();for(const p of nguoi.values()){p.cho=c[i++];datCho(p)}ve()}
+function xep(){for(const p of nguoi.values())p.cho=p.ghe>=0&&ghe>=0&&p.ghe!=ghe?choCua(p.ghe):null,datCho(p);ve()}
 /* chỗ bạn bè tính theo mắt mình: đứng thì mắt lệch sang phải và nhô ra trước */
-function datCho(p){const dung=st=='stand';p.nhom.position.set(p.cho[0]+(dung?.75:0),0,p.cho[1]-(dung?.55:0)-1.25)}
+function datCho(p){if(!p.cho){p.nhom.visible=false;return}p.nhom.visible=true;const dung=st=='stand';p.nhom.position.set(p.cho[0]+(dung?.75:0),0,p.cho[1]-(dung?.55:0)-1.25)}
 addEventListener('resize',()=>xep());
 function ve(){ds.textContent='';const dong=(n,v,id,p)=>{const h=el('div','',ds);h.className='hang';el('span',n+(v?' · '+v:''),h);if(het)el('b',(diem.get(id)||0).toFixed(2)+' kg',h);
   if(p)el('button','Xem',h).onclick=()=>{if(st!='fight'&&st!='show')face(p.nhom.position.x,.9,p.nhom.position.z+1.25)}};dong(ten()+' (bạn)','',toi);for(const[id,p]of nguoi)dong(p.n,p.viec,id,p);nutThi.hidden=!chu||!!het}
 
 /* mình đang làm gì thì gửi cho cả phòng: đầu cần, cuối dây, mồi */
 const so=v=>+v.toFixed(2),banDo=()=>S.map||0;
-function trangThai(){const e=lineG.attributes.position,v=!$('mix').hidden?'mix':st;
- return{t:'s',ten:ten(),v,r:S.rod,b:BAIT[bait].id,m:banDo(),a:[so(tip.x),so(tip.y),so(tip.z)],c:[so(e.getX(19)),so(e.getY(19)),so(e.getZ(19))]}}
+function trangThai(){const e=lineG.attributes.position,v=!$('mix').hidden?'mix':st,me=st=='stand'?stand:sitter,dx=me.position.x,dz=me.position.z-1.25;
+ const d=(x,y,z)=>[so(x-dx),so(y),so(z-dz)],p=o=>d(o.x,o.y,o.z),td=(t,i)=>d(e.getX(i),e.getY(i),e.getZ(i));
+ const h=hands.visible?hands.position:V(.19+dx,1.16,.93+dz),l=lh.visible?lh.position:V(-.12+dx,1.05,.9+dz);
+ const bang=!$('ov').hidden?sach($('ovb').querySelector('h2')?.textContent,24):'';
+ return{t:'s',ten:ten(),g:ghe,v,r:S.rod,b:BAIT[bait].id,m:banDo(),dg:st=='stand'?1:0,yw:so(yaw),pt:so(pitch),o:bang,
+  a:p(tip),q:p(rodSegs[5].position),h:p(h),l:p(l),c:td(e,19),f:st=='fight'&&fight?fight.f.id:'',k:st=='fight'&&fight?so(fight.kg):0}}
 const diemVao=a=>Array.isArray(a)&&a.length==3&&a.every(n=>Number.isFinite(n)&&Math.abs(n)<150)?V(...a):null;
-function nhan(p,m){const tip_=diemVao(m.a),end=diemVao(m.c),v=VIEC[m.v]?m.v:'ready';if(tip_)p.dTip=tip_;if(end)p.dEnd=end;
- const r=RODS[m.r|0]||RODS[3],b=BAIT.find(x=>x.id===m.b);p.lure=!!r.lure;p.mCan.color.set(r.col);
- if(v!=p.st){const o=p.dEnd.clone().add(p.nhom.position);
-  {if(v=='wait'&&p.st=='fly'){burst(o,10);splash(.12)}else if(v=='strike'){burst(o,12);splash(.2)}else if(v=='fight'){burst(o,20)}}p.st=v}
- const moi=p.lure&&b?' ('+b.n+')':'',chuoi=VIEC[v]+moi;if(chuoi!=p.viec){p.viec=chuoi;ve()}
+function nhan(p,m){for(const[khoa,o]of[['tip',m.a],['giua',m.q],['h',m.h],['l',m.l],['end',m.c]]){const v_=diemVao(o);if(v_)p.den[khoa]=v_}
+ const v=VIEC[m.v]?m.v:'ready',r=RODS[m.r|0]||RODS[3],b=BAIT.find(x=>x.id===m.b);p.lure=!!r.lure;p.dai=!!r.dai;p.mCan.color.set(r.col);p.dung=m.dg?1:0;
+ p.yaw=clamp(+m.yw||0,-3.14,3.14);p.pitch=clamp(+m.pt||0,-1,1);
+ if(v!=p.st){const o=p.den.end.clone().add(p.nhom.position);
+  if(v=='wait'&&p.st=='fly'){burst(o,10);splash(.12)}else if(v=='strike'){burst(o,12);splash(.2)}else if(v=='fight'){burst(o,20)}p.st=v;p.luc=performance.now()}
+ const f=F.find(x=>x.id===m.f);if(v=='fight'&&f){if(p.caId!==f.id){choThayCa(p,f,+m.k||1,true);p.caId=f.id}}else if(p.caId){p.nhom.remove(p.ca);p.ca=null;p.caId=''}
+ const moi=p.lure&&b?' ('+b.n+')':'',xem=sach(m.o,24),chuoi=xem?'đang xem '+xem:VIEC[v]+moi;if(chuoi!=p.viec){p.viec=chuoi;ve()}
  if(p.cu!=p.n+chuoi){p.cu=p.n+chuoi;chuTren(p.bien,[p.n,chuoi])}}
-function choThayCa(p,f,kg){if(p.ca)p.nhom.remove(p.ca);p.ca=makeFish(f);const k=new T.Box3().setFromObject(p.ca).getSize(new T.Vector3()),dai=clamp(.6+kg*.18,.7,1.5);p.ca.scale.setScalar(dai/(Math.max(k.x,k.y,k.z)||1));p.ca.position.set(0,1.45,.25);p.nhom.add(p.ca);p.caDen=performance.now()+6000}
+function choThayCa(p,f,kg,duoiNuoc){if(p.ca)p.nhom.remove(p.ca);p.caId='';p.ca=makeFish(f);const k=new T.Box3().setFromObject(p.ca).getSize(new T.Vector3()),dai=clamp(.6+kg*.18,.7,1.5);p.ca.scale.setScalar(dai/(Math.max(k.x,k.y,k.z)||1));p.ca.position.set(0,1.3,.35);p.nhom.add(p.ca);p.caDen=duoiNuoc?Infinity:performance.now()+6000}
 
 let dangVe=false,truocV=0,giot=0;
-function veNguoi(t){if(!cau.visible){dangVe=false;return}const dt=Math.min(.1,(t-truocV)/1000||.016);truocV=t;const k=1-Math.pow(.0005,dt),s=t/1000;giot+=dt;
- for(const p of nguoi.values()){datCho(p);
-  p.tip.lerp(p.dTip,k);p.end.lerp(p.dEnd,k);
-  const goc=V(.19,1.17,.92),giua=goc.clone().lerp(p.tip,.55);giua.y+=p.st=='fight'?.75:.2;let a=goc;
-  for(let i=0;i<9;i++){const u=(i+1)/9,b=goc.clone().multiplyScalar((1-u)*(1-u)).addScaledVector(giua,2*u*(1-u)).addScaledVector(p.tip,u*u);doan(p.khuc[i],a,b);a=b}
-  const q=p.day.geometry.attributes.position,chung=p.st=='fight'||p.st=='bait'?0:.35;for(let i=0;i<20;i++){const u=i/19,w=p.tip.clone().lerp(p.end,u);w.y-=Math.sin(Math.PI*u)*chung;q.setXYZ(i,w.x,w.y,w.z)}q.needsUpdate=true;
-  const nuoc=['wait','nibble','strike','fly','ready','sit','stand','charge'].includes(p.st);
-  p.phaoB.visible=!p.lure&&nuoc;p.moiGia.visible=p.lure&&p.st!='fight'&&p.st!='show';
-  p.phaoB.position.copy(p.end);p.moiGia.position.copy(p.end);
+function veNguoi(t){if(!cau.visible){dangVe=false;return}const dt=Math.min(.1,(t-truocV)/1000||.016);truocV=t;const k=1-Math.pow(.0002,dt),s=t/1000;giot+=dt;
+ for(const p of nguoi.values()){datCho(p);if(!p.cho)continue;
+  const c=p.cur,d=p.den;for(const x in c)c[x].lerp(d[x],k);p.dy+=(p.yaw-p.dy)*k;p.dp+=(p.pitch-p.dp)*k;
+  /* đứng hay ngồi, xoay người và quay đầu theo camera của họ */
+  p.nguoiNgoi.visible=!p.dung;p.nguoiDung.visible=!!p.dung;const g=p.dung?p.nguoiDung:p.nguoiNgoi,than=p.dy*.45;g.rotation.y=than;
+  g.userData.head.rotation.y=clamp(p.dy-than,-1.5,1.5);g.userData.head.rotation.x=clamp(-p.dp-.1,-.6,.6);
+  const hipY=p.dung?.82:.55,hz=p.dung?0:.04,sinT=Math.sin(than),cosT=Math.cos(than),t0_=(s-0)*1,tg=(performance.now()-p.luc)/1000;
+  let phai=c.h.clone(),trai=c.l.clone();p.goi_.visible=false;
+  if(p.st=='mix'){const do_=tg%4;trai=BOWL.clone().add(V(-.14,.06,.02));
+   if(do_<1.6){p.goi_.visible=true;phai=BOWL.clone().add(V(.16,.22,0));p.goi_.position.copy(phai).add(V(-.08,.02,0));p.goi_.rotation.z=Math.sin(Math.min(1,do_/1.2)*3.14)*1.9}
+   else phai=BOWL.clone().add(V(Math.cos(s*8)*.07+.02,.12,Math.sin(s*8)*.06))}
+  else if(p.st=='show'){phai=V(.22,1.3,.55);trai=V(-.22,1.3,.55)}
+  [phai,trai].forEach((h,i)=>{const b=i?-1:1,vx=b*.22,vz=hz-.03,vai=V(vx*cosT+vz*sinT,.385+hipY+.47,1.25-vx*sinT+vz*cosT),khuyu=vai.clone().lerp(h,.5).add(V(b*.09*cosT,-.14,-b*.09*sinT)),a_=p.tay[i];
+   doan(a_.tren,vai,khuyu);doan(a_.duoi,khuyu,h);a_.ban.position.copy(h)});
+  /* cần cong đúng hình bên máy họ */
+  const coCan=p.st!='mix'&&p.st!='show';let a=phai.clone().lerp(c.giua,-.18);const giua=c.giua.clone().multiplyScalar(2).addScaledVector(phai,-.5).addScaledVector(c.tip,-.5),dau=a.clone();
+  for(let i=0;i<10;i++){const u=(i+1)/10,b=dau.clone().multiplyScalar((1-u)*(1-u)).addScaledVector(giua,2*u*(1-u)).addScaledVector(c.tip,u*u);doan(p.khuc[i],a,b);p.khuc[i].visible=coCan;a=b}
+  p.may.visible=coCan&&!p.dai;if(p.may.visible){p.may.position.copy(phai).lerp(c.giua,.12);if(p.st=='fight'||p.st=='wait'&&p.lure)p.quayM.rotation.x-=dt*14}
+  const q=p.day.geometry.attributes.position,chung=p.st=='fight'||p.st=='bait'?0:.35;for(let i=0;i<20;i++){const u=i/19,w=c.tip.clone().lerp(c.end,u);w.y-=Math.sin(Math.PI*u)*chung;q.setXYZ(i,w.x,w.y,w.z)}q.needsUpdate=true;p.day.visible=coCan;
+  p.phaoB.visible=coCan&&!p.lure&&p.st!='fight'&&p.st!='bait';p.moiGia.visible=coCan&&p.lure&&p.st!='fight';
+  p.phaoB.position.copy(c.end);p.moiGia.position.copy(c.end);
   if(p.st=='wait'&&p.lure)p.moiGia.rotation.y=Math.sin(s*9)*.35;
   if(p.st=='nibble')p.phaoB.position.y+=Math.sin(s*22)*.06;if(p.st=='strike')p.phaoB.position.y-=.18;
-  p.thau.visible=p.st=='mix'||p.st=='bait';if(p.st=='mix')p.muong.rotation.y=s*8;
-  p.vien.visible=p.st=='bait';if(p.vien.visible){const u=(Math.sin(s*3.4)+1)/2;p.vien.position.copy(p.thau.position).lerp(p.end,u)}
-  if(p.st=='fight'&&giot>.45)burst(p.end.clone().add(p.nhom.position),7);
-  if(p.ca){if(performance.now()>p.caDen){p.nhom.remove(p.ca);p.ca=null}else{p.ca.rotation.y=s*1.6;p.ca.rotation.z=Math.sin(s*13)*.12}}}
+  p.muong.visible=p.st=='mix'&&tg%4>=1.6;if(p.muong.visible)p.muong.rotation.y=-s*8;
+  p.vien.visible=p.st=='bait';if(p.vien.visible)p.vien.position.copy(trai);
+  if(p.st=='fight'&&giot>.45)burst(c.end.clone().add(p.nhom.position),7);
+  if(p.ca){if(p.caId){p.ca.position.copy(c.end);p.ca.position.y=Math.max(-.06,c.end.y-.04);p.ca.rotation.set(0,Math.atan2(c.tip.x-c.end.x,c.tip.z-c.end.z)+1.5708+Math.sin(s*9)*.35,0)}
+    else if(performance.now()>p.caDen){p.nhom.remove(p.ca);p.ca=null}else{p.ca.position.set(0,1.3,.4);p.ca.rotation.set(0,0,Math.sin(s*13)*.12)}}}
  if(giot>.45)giot=0;requestAnimationFrame(veNguoi)}
 
 /* kết nối: chuyển tin qua máy chủ MQTT công cộng (WebSocket), không cần thư viện ngoài, mạng nào cũng đi được */
@@ -2242,12 +2267,13 @@ function moKenh(url,chuDe,cid,diChuc,nhanTin,mat){return new Promise((ok,loi)=>{
      ok({gui,dong(){if(dong)return;gui(diChuc);dong=true;clearInterval(nhip);try{ws.send(new Uint8Array([0xe0,0]));ws.close()}catch(e){}}})}
    else if(loai==3){const t=than[0]<<8|than[1];try{const m=JSON.parse(giai.decode(than.subarray(2+t)));if(m&&typeof m=='object')nhanTin(m)}catch(e){}}}}})}
 /* mọi người cùng nghe một kênh của phòng */
+function nhanGhe(id,g){const p=nguoi.get(id);if(!p||!Number.isInteger(g)||g<0||g>4||p.ghe===g)return;p.ghe=g;if(g===ghe&&ghe>0&&id<toi)ghe=chonGhe();xep()}
 function xuLy(m){const id=sach(m.id,40);if(!id||id==toi||!peer)return;
- if(m.t=='vao'||m.t=='co'){const moi=!nguoi.has(id);them(id,sach(m.ten,16));if(m.chu&&!chuId)chuId=id;
+ if(m.t=='vao'||m.t=='co'){const moi=!nguoi.has(id);them(id,sach(m.ten,16));nhanGhe(id,m.g);if(m.chu&&!chuId)chuId=id;
   if(moi&&nguoi.has(id))ghi(sach(m.ten,16)+(m.t=='vao'?' đã vào phòng.':' đang ở trong phòng.'));
-  if(m.t=='vao'){peer.gui({t:'co',id:toi,ten:ten(),chu});if(chu&&het)peer.gui({t:'thi',id:toi,s:(het-Date.now())/1000})}}
+  if(m.t=='vao'){peer.gui({t:'co',id:toi,ten:ten(),chu,g:ghe});if(chu&&het)peer.gui({t:'thi',id:toi,s:(het-Date.now())/1000})}}
  else if(m.t=='ra'){const p=nguoi.get(id);if(p){ghi(p.n+' đã rời phòng.');bo(id);if(id==chuId){chuId='';ghi('Chủ phòng đã rời. Mọi người vẫn câu tiếp được.')}}}
- else if(m.t=='s'){them(id,sach(m.ten,16));const p=nguoi.get(id);if(p)nhan(p,m)}
+ else if(m.t=='s'){them(id,sach(m.ten,16));nhanGhe(id,m.g);const p=nguoi.get(id);if(p)nhan(p,m)}
  else if(m.t=='chat'){const p=nguoi.get(id);if(p)ghi(p.n+': '+sach(m.s,120))}
  else if(m.t=='vui'){const p=nguoi.get(id);if(p&&['vỗ tay','thả đèn trời','bắn pháo hoa','cười nghiêng ngả'].includes(m.s))vui(p.n,m.s)}
  else if(m.t=='thi'){const s=+m.s;if(!chu&&!het&&id==chuId&&s>0&&s<=300)batThi(s)}
@@ -2259,7 +2285,7 @@ let dangMo=false;
 /* kênh tự nối lại: điện thoại chuyển app một lát vẫn quay về đúng phòng */
 async function kenhBen(url,chuDe){let hien=null,thoi=false;const id=toi,k={gui:m=>hien?.gui(m),dong(){thoi=true;hien?.dong();hien=null}};
  const mo=()=>moKenh(url,chuDe,'aq'+id+Math.random().toString(36).slice(2,6),{t:'ra',id},xuLy,async()=>{hien=null;if(thoi)return;ghi('Mất kết nối, đang nối lại…');
-  while(!thoi){await new Promise(r=>setTimeout(r,2000));if(thoi)return;try{const n=await mo();if(thoi){n.dong();return}hien=n;hien.gui({t:'vao',id,ten:ten(),chu});ghi('Đã nối lại.');return}catch(e){}}});
+  while(!thoi){await new Promise(r=>setTimeout(r,2000));if(thoi)return;try{const n=await mo();if(thoi){n.dong();return}hien=n;hien.gui({t:'vao',id,ten:ten(),chu,g:ghe});ghi('Đã nối lại.');return}catch(e){}}});
  hien=await mo();return k}
 async function moPhong(laChu,m,bao){if(dangMo)return;dangMo=true;roi();const lan=lanMo;bao('Đang kết nối…');
  toi=Math.random().toString(36).slice(2,12);chu=laChu;
@@ -2270,13 +2296,14 @@ async function moPhong(laChu,m,bao){if(dangMo)return;dangMo=true;roi();const lan
  dangMo=false;
  if(lan!=lanMo){kenh?.dong();return}
  if(!kenh){bao(laChu||thu.every(i=>MAY[i])?'Không kết nối được máy chủ phòng. Kiểm tra mạng, tắt trình chặn quảng cáo rồi thử lại.':'Mã phòng không đúng.');return}
- peer=kenh;kenh.gui({t:'vao',id:toi,ten:ten(),chu:laChu});
+ peer=kenh;ghe=laChu?0:-1;kenh.gui({t:'vao',id:toi,ten:ten(),chu:laChu,g:ghe});
  if(!laChu){bao('Đang tìm phòng '+ma+'…');for(const hanCho=Date.now()+12000;Date.now()<hanCho&&!chuId&&peer===kenh;)await new Promise(r=>setTimeout(r,100));
-  if(peer!==kenh)return;if(!chuId){roi();bao('Không có phòng '+ma+'. Xem lại mã, và chủ phòng phải đang mở game.');return}}
+  if(peer!==kenh)return;if(!chuId){roi();bao('Không có phòng '+ma+'. Xem lại mã, và chủ phòng phải đang mở game.');return}
+  await new Promise(r=>setTimeout(r,900));if(peer!==kenh)return;ghe=chonGhe();if(ghe<0){roi();bao('Phòng đã đủ 5 người.');return}xep()}
  sit();hop.hidden=false;tieu.textContent=ma;ve();sanh.hidden=true;document.body.classList.add('thu');doiCanh(true);
  ghi(laChu?'Gửi mã '+ma+' cho bạn bè để cùng câu.':'Đã vào phòng '+ma+'.')}
 go.onkeydown=e=>{if(e.key!='Enter')return;const s=sach(go.value,120);go.value='';go.blur();if(s){ghi(ten()+': '+s);phat({t:'chat',s})}};
-let cuoi='',lanGui=0;setInterval(()=>{if(!peer||!toi)return;const m=trangThai(),k=JSON.stringify(m);if(k!=cuoi||Date.now()-lanGui>1500){cuoi=k;lanGui=Date.now();phat(m)}},150);
+let cuoi='',lanGui=0;setInterval(()=>{if(!peer||!toi)return;const m=trangThai(),k=JSON.stringify(m);if(k!=cuoi||Date.now()-lanGui>1500){cuoi=k;lanGui=Date.now();phat(m)}},100);
 
 /* bảng xếp hạng: con cá to nhất của mỗi người */
 const uid=()=>{let u=kho('aoque_uid');if(!u){u=Math.random().toString(36).slice(2,12);kho('aoque_uid',u)}return u};
