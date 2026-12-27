@@ -2104,18 +2104,16 @@ const ten=()=>sach(kho('aoque_ten'),16)||'Cần thủ';
 const el=(t,txt,cha)=>{const e=document.createElement(t);if(txt)e.textContent=txt;cha?.append(e);return e};
 
 const css=el('style',`
-#sanh,#thiKQ{position:fixed;inset:0;z-index:20;overflow:auto;display:flex;color:#f6ecd2;text-align:center;font-family:'EB Garamond','Times New Roman',serif;background:radial-gradient(ellipse at 50% 0,#24406a 0,#0c1733 45%,#05081a 100%)}
+#sanh,#thiKQ{position:fixed;inset:0;z-index:20;overflow:auto;display:flex;color:#2a2410;text-align:center;font-family:'EB Garamond','Times New Roman',serif;background:linear-gradient(#7cc3f0 0,#d8f1f6 52%,#a9d27a 53%,#4f9a86 66%,#2c6f6a 100%)}
 #sanh[hidden],#thiKQ[hidden],#phong[hidden],#sanh [hidden]{display:none}
-#sanh .trang{position:absolute;right:9%;top:7%;width:86px;height:86px;border-radius:50%;background:#fff6d8;box-shadow:0 0 50px 14px #ffe9a866}
-#sanh .den{position:absolute;bottom:-60px;width:22px;height:30px;border-radius:9px 9px 6px 6px;background:linear-gradient(#ffd58a,#ff8a3c);box-shadow:0 0 22px 6px #ff9a4477;animation:bay linear infinite;pointer-events:none}
-@keyframes bay{to{transform:translate(40px,-115vh)}}@media(prefers-reduced-motion:reduce){#sanh .den{display:none}}
+#sanh .trang{position:absolute;right:9%;top:7%;width:86px;height:86px;border-radius:50%;background:#fff3b0;box-shadow:0 0 60px 26px #ffe98299}
 #sanh .khung,#thiKQ .khung{position:relative;z-index:1;margin:auto;width:min(760px,94%);padding:24px 0}
-#sanh h1,#thiKQ h1{font-family:inherit;font-size:clamp(34px,7vw,54px);line-height:1.15;margin:0;color:#ffe9b0;text-shadow:0 0 24px #ffc85c66}
+#sanh h1,#thiKQ h1{font-family:inherit;font-size:clamp(34px,7vw,54px);line-height:1.15;margin:0;color:#6a3d0c;text-shadow:0 2px 0 #fff8}
 #sanh p{margin:6px 0;font-size:18px;opacity:.85}
-#sanh input{box-sizing:border-box;width:100%;padding:12px;font:20px inherit;text-align:center;color:#fff;background:#ffffff12;border:1px solid #d9bd7c88;border-radius:10px}
+#sanh input{box-sizing:border-box;width:100%;padding:12px;font:20px inherit;text-align:center;color:#2a2410;background:#fff;border:1px solid #b08a3c;border-radius:10px}
 #sanh .the{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
-#sanh .o{padding:18px;border:1px solid #d9bd7c66;border-radius:16px;background:#ffffff0d}#sanh .o h3{margin:0 0 6px;font-size:25px;color:#ffe9b0}
-#sanh button,#thiKQ button,#phong button{cursor:pointer;font:600 17px 'EB Garamond','Times New Roman',serif;border-radius:10px;border:1px solid #d9bd7c;background:transparent;color:#f6ecd2;padding:10px 18px;margin:4px}
+#sanh .o{padding:18px;border:1px solid #c9a24e;border-radius:16px;background:#fffdf4e6}#sanh .o h3{margin:0 0 6px;font-size:25px;color:#6a3d0c}
+#sanh button,#thiKQ button,#phong button{cursor:pointer;font:600 17px 'EB Garamond','Times New Roman',serif;border-radius:10px;border:1px solid #9a7430;background:#fffdf4;color:#4a2f08;padding:10px 18px;margin:4px}
 #sanh button.chinh,#thiKQ button,#phong button.chinh{background:linear-gradient(#f3d995,#d0a75a);color:#241806;border-color:#f3d995}
 #sanh table{width:100%;border-collapse:collapse;font-size:18px}#sanh td{padding:7px;border-bottom:1px solid #d9bd7c33}
 #phong{position:fixed;right:10px;top:70px;z-index:5;width:min(300px,72vw);max-height:62vh;overflow:auto;padding:12px;border-radius:16px;background:linear-gradient(#0f1c3df0,#080d20f0);border:1px solid #d9bd7c;box-shadow:0 0 22px #ffc85c33;color:#f6ecd2;font:15px/1.4 'EB Garamond','Times New Roman',serif}
@@ -2123,8 +2121,7 @@ const css=el('style',`
 #phong .gio{font-size:30px;text-align:center;color:#ffe9b0}#phong .log{max-height:90px;overflow:auto;margin:6px 0;opacity:.9}#phong input{box-sizing:border-box;width:100%;padding:8px;border-radius:9px;border:1px solid #d9bd7c88;background:#0005;color:#fff}
 body.thu #phong>:not(.dau){display:none}`,document.head);
 const sanh=el('div','',document.body);sanh.id='sanh';sanh.hidden=true;
-sanh.innerHTML='<i class="trang"></i><div class="khung"><h1>Hội Câu Đêm Trăng</h1><p>Rủ bạn ra ao ngồi câu cạnh nhau, thích thì mở hội thi</p><input id="oTen" maxlength="16" placeholder="Tên của bạn" style="max-width:320px;margin-top:10px"><div class="the"><div class="o"><h3>Mở hội</h3><p>Tạo phòng và gửi mã cho bạn bè</p><button id="oTao" class="chinh">Tạo phòng</button></div><div class="o"><h3>Đi hội</h3><input id="oMa" inputmode="numeric" maxlength="4" placeholder="Mã 4 số"><button id="oVao" class="chinh">Vào phòng</button></div></div><p id="oBao"></p><div class="o" id="oBXH" hidden></div><button id="oBang">Bảng vàng</button><button id="oDong">Về ao một mình</button></div>';
-for(let i=0;i<12;i++){const d=el('i','',sanh);d.className='den';d.style.cssText=`left:${(i*83+7)%97}%;animation-duration:${11+i%5*3}s;animation-delay:-${i*1.7}s;scale:${.6+i%3*.25}`}
+sanh.innerHTML='<i class="trang"></i><div class="khung"><h1>Hội Câu Ao Quê</h1><p>Trời đẹp, rủ bạn ra ao ngồi câu cạnh nhau</p><input id="oTen" maxlength="16" placeholder="Tên của bạn" style="max-width:320px;margin-top:10px"><div class="the"><div class="o"><h3>Mở hội</h3><p>Tạo phòng và gửi mã cho bạn bè</p><button id="oTao" class="chinh">Tạo phòng</button></div><div class="o"><h3>Đi hội</h3><input id="oMa" inputmode="numeric" maxlength="4" placeholder="Mã 4 số"><button id="oVao" class="chinh">Vào phòng</button></div></div><p id="oBao"></p><div class="o" id="oBXH" hidden></div><button id="oBang">Bảng vàng</button><button id="oDong">Về ao một mình</button></div>';
 const kq=el('div','',document.body);kq.id='thiKQ';kq.hidden=true;
 const hop=el('div','',document.body);hop.id='phong';hop.hidden=true;
 const dau=el('div','',hop);dau.className='dau';const tieu=el('b','',dau),nhom=el('span','',dau),nutChep=el('button','Chép mã',nhom),nutThu=el('button','–',nhom),nutRa=el('button','Rời',nhom);
@@ -2140,13 +2137,12 @@ const ghi=s=>{el('div',s,log);while(log.children.length>30)log.firstChild.remove
 const hoi=new T.Group();hoi.visible=false;sc.add(hoi);const denTroi=[],hoaDang=[];
 const gDen=new T.CylinderGeometry(.3,.22,.55,10),mDen=new T.MeshBasicMaterial({color:0xffa84a,fog:false}),gCanh=new T.ConeGeometry(.09,.22,6),mCanh=new T.MeshBasicMaterial({color:0xff7fa8}),mLua=new T.MeshBasicMaterial({color:0xffe28a});
 const thaDen=(x,y,z)=>{const d=new T.Mesh(gDen,mDen);d.position.set(x,y,z);d.userData={v:R(.25,.6),p:R(0,6),x};hoi.add(d);denTroi.push(d);if(denTroi.length>60)hoi.remove(denTroi.shift())};
-for(let i=0;i<28;i++)thaDen(R(-40,40),R(3,24),R(-85,-30));
 for(let i=0;i<16;i++){const g=new T.Group();for(let k=0;k<7;k++){const c=new T.Mesh(gCanh,mCanh),a=k/7*6.283;c.position.set(Math.cos(a)*.14,.07,Math.sin(a)*.14);c.rotation.set(Math.sin(a)*.7,0,-Math.cos(a)*.7);g.add(c)}const l=new T.Mesh(dropG,mLua);l.position.y=.16;l.scale.setScalar(2.2);g.add(l);g.position.set((i%2?1:-1)*R(4,17),.02,R(-32,-6));g.userData={x:g.position.x,p:R(0,6)};hoi.add(g);hoaDang.push(g)}
 let truoc=0;const troi=t=>{if(!hoi.visible)return;const dt=Math.min(.1,(t-truoc)/1000||0);truoc=t;
- for(const d of denTroi){d.position.y+=d.userData.v*dt;d.position.x=d.userData.x+Math.sin(t/2500+d.userData.p);if(d.position.y>28){d.position.y=2}}
+ for(const d of denTroi){d.position.y+=d.userData.v*dt;d.position.x=d.userData.x+Math.sin(t/2500+d.userData.p);if(d.position.y>28){d.position.y=2;hoi.remove(d);denTroi.splice(denTroi.indexOf(d),1)}}
  for(const h of hoaDang){h.position.x=h.userData.x+Math.sin(t/4000+h.userData.p)*.7;h.position.y=.02+Math.sin(t/700+h.userData.p)*.015;h.rotation.y=t/6000+h.userData.p}
  requestAnimationFrame(troi)};
-let gioCu=null;const doiCanh=co=>{if(co){if(gioCu===null){gioCu=ti;ti=2;setTime()}hoi.visible=cau.visible=true;cuoi='';requestAnimationFrame(troi);if(!dangVe){dangVe=true;requestAnimationFrame(veNguoi)}}else{hoi.visible=cau.visible=false;if(gioCu!==null){ti=gioCu;gioCu=null;setTime()}}};
+let gioCu=null;const doiCanh=co=>{if(co){if(gioCu===null){gioCu=ti;ti=0;setTime()}hoi.visible=cau.visible=true;cuoi='';requestAnimationFrame(troi);if(!dangVe){dangVe=true;requestAnimationFrame(veNguoi)}}else{hoi.visible=cau.visible=false;if(gioCu!==null){ti=gioCu;gioCu=null;setTime()}}};
 function vui(ai,s){ghi(ai+' '+s);if(s=='thả đèn trời')for(let i=0;i<5;i++)thaDen(R(-6,6),R(.5,1.5),R(-14,-7));
  if(s=='bắn pháo hoa')for(let i=0;i<4;i++)setTimeout(()=>{burst(V(R(-7,7),0,R(-16,-6)),34);tone(R(300,500),.35,'triangle',.08,900)},i*260)}
 
@@ -2162,19 +2158,19 @@ function demGio(){const con=Math.max(0,Math.ceil((het-Date.now())/1000));gio.tex
 nutThi.onclick=()=>{if(!chu||het)return;phat({t:'thi',s:300});batThi(300)};
 
 /* người chơi khác ngồi hai bên mình */
-const CHO=[-1.8,1.8,-3.6,3.6,-5.4];
+const CHO=()=>cam.aspect<1?[[.6,-.75],[-.6,-.75],[-1.2,-2.4],[1.2,-2.4],[0,-4]]:[[.95,-.5],[-.8,-.6],[-1.8,-1.8],[1.8,-1.8],[-2.8,-3.2]];
 const cau=new T.Group();cau.visible=false;sc.add(cau);
 const vl=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.8,...o}),hinh=(g,m,cha,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);cha.add(o);return o};
-/* cầu câu chung của phòng, mỗi người một chỗ */
-{const go=[vl(0x8a5a32),vl(0x74492a)];for(let i=0;i<38;i++)hinh(new T.BoxGeometry(.31,.08,1.9),go[i%2],cau,-6.4+i*.335,.19,1.45);
- for(let x=-6.4;x<=6.1;x+=1.8)for(const z of[.55,2.35]){hinh(new T.CylinderGeometry(.07,.08,1,8),go[1],cau,x,-.1,z)}}
+/* mỗi người một sàn câu gỗ ngay trên mặt ao */
+const go2=[vl(0x9a6a3e),vl(0x7e522c)];
+const san=nhom=>{for(let i=0;i<5;i++)hinh(new T.BoxGeometry(.24,.08,1.5),go2[i%2],nhom,-.52+i*.26,.3,1.3);for(const x of[-.55,.55])for(const z of[.65,1.95])hinh(new T.CylinderGeometry(.06,.07,.9,8),go2[1],nhom,x,-.1,z)};
 const chuTren=(sp,s)=>{const c=sp.material.map.image,x=c.getContext('2d');x.clearRect(0,0,512,96);x.fillStyle='#14102acc';x.fillRect(0,0,512,96);x.textAlign='center';x.fillStyle='#ffe7a8';x.font='bold 38px sans-serif';x.fillText(s[0],256,42);x.fillStyle='#fff';x.font='28px sans-serif';x.fillText(s[1],256,80);sp.material.map.needsUpdate=true};
 const bangTen=()=>{const c=document.createElement('canvas');c.width=512;c.height=96;const p=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false,transparent:true}));p.scale.set(1.6,.3,1);return p};
 const TRUC=new T.Vector3(0,1,0),doan=(o,a,b)=>{const d=b.clone().sub(a);o.position.copy(a).addScaledVector(d,.5);o.scale.y=d.length()||.001;o.quaternion.setFromUnitVectors(TRUC,d.normalize())};
 const VIEC={stand:'đang đứng chơi',sit:'đang ngồi nghỉ',ready:'đang chuẩn bị',mix:'đang trộn mồi',bait:'đang móc mồi vào lưỡi',charge:'đang vung cần',fly:'đang quăng',wait:'đang chờ cá',nibble:'cá đang rỉa!',strike:'phao chìm, giật!',fight:'đang dìu cá!',show:'vừa bắt được cá!',drive:'đang lái thuyền'};
 
-function them(id,n){if(nguoi.has(id)||nguoi.size>=CHO.length)return;
- const nhom=new T.Group();cau.add(nhom);const g=person(true);sc.remove(g);g.visible=true;g.position.set(0,.385,1.25);nhom.add(g);
+function them(id,n){if(nguoi.has(id)||nguoi.size>=5)return;
+ const nhom=new T.Group();cau.add(nhom);san(nhom);const g=person(true);sc.remove(g);g.visible=true;g.position.set(0,.385,1.25);nhom.add(g);
  const mCan=vl(0xb8893c,{roughness:.35}),khuc=[...Array(9)].map((_,i)=>hinh(new T.CylinderGeometry(.022-.002*(i+1),.022-.002*i,1,8),mCan,nhom));
  const dg=new T.BufferGeometry();dg.setAttribute('position',new T.BufferAttribute(new Float32Array(60),3));
  const day=new T.Line(dg,new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.8}));day.frustumCulled=false;nhom.add(day);
@@ -2183,13 +2179,16 @@ function them(id,n){if(nguoi.has(id)||nguoi.size>=CHO.length)return;
  const vien=hinh(new T.SphereGeometry(.045,10,8),vl(0xf4828a,{emissive:0x501820}),nhom);
  const thau=new T.Group();thau.position.set(0,1.02,.82);nhom.add(thau);hinh(new T.CylinderGeometry(.24,.16,.13,18,1,true),vl(0xc8d0d6,{metalness:.6,roughness:.3,side:T.DoubleSide}),thau);hinh(new T.CylinderGeometry(.19,.17,.05,18),vl(0xc79a55),thau,0,-.02,0);
  const muong=new T.Group();thau.add(muong);hinh(new T.CylinderGeometry(.012,.012,.3,6),vl(0x8a5a32),muong,0,.14,0).rotation.z=.3;hinh(new T.SphereGeometry(.055,8,8),vl(0xd9a577),muong,-.05,.27,0);
- const bien=bangTen();bien.position.set(0,2.2,1.25);nhom.add(bien);
+ const bien=bangTen();bien.position.set(0,2.02,1.25);nhom.add(bien);
  const nghi={tip:V(.2,2.3,-1.6),end:V(.2,1.4,-1.6)};
  nguoi.set(id,{n,viec:'',nhom,g,mCan,khuc,day,phaoB,moiGia,vien,thau,muong,bien,st:'ready',lure:0,tip:nghi.tip.clone(),end:nghi.end.clone(),dTip:nghi.tip,dEnd:nghi.end,ca:null,caDen:0,cu:''});xep()}
 function bo(id){const p=nguoi.get(id);if(!p)return;cau.remove(p.nhom);nguoi.delete(id);xep()}
-function xep(){let i=0;for(const p of nguoi.values()){p.cho=CHO[i++];p.nhom.position.x=p.cho}ve()}
+function xep(){let i=0;const c=CHO();for(const p of nguoi.values()){p.cho=c[i++];datCho(p)}ve()}
+/* chỗ bạn bè tính theo mắt mình: đứng thì mắt lệch sang phải và nhô ra trước */
+function datCho(p){const dung=st=='stand';p.nhom.position.set(p.cho[0]+(dung?.75:0),0,p.cho[1]-(dung?.55:0)-1.25)}
+addEventListener('resize',()=>xep());
 function ve(){ds.textContent='';const dong=(n,v,id,p)=>{const h=el('div','',ds);h.className='hang';el('span',n+(v?' · '+v:''),h);if(het)el('b',(diem.get(id)||0).toFixed(2)+' kg',h);
-  if(p)el('button','Xem',h).onclick=()=>{if(st!='fight'&&st!='show')face(p.cho,.9,.3)}};dong(ten()+' (bạn)','',toi);for(const[id,p]of nguoi)dong(p.n,p.viec,id,p);nutThi.hidden=!chu||!!het}
+  if(p)el('button','Xem',h).onclick=()=>{if(st!='fight'&&st!='show')face(p.nhom.position.x,.9,p.nhom.position.z+1.25)}};dong(ten()+' (bạn)','',toi);for(const[id,p]of nguoi)dong(p.n,p.viec,id,p);nutThi.hidden=!chu||!!het}
 
 /* mình đang làm gì thì gửi cho cả phòng: đầu cần, cuối dây, mồi */
 const so=v=>+v.toFixed(2),banDo=()=>S.map||0;
@@ -2206,7 +2205,7 @@ function choThayCa(p,f,kg){if(p.ca)p.nhom.remove(p.ca);p.ca=makeFish(f);const k=
 
 let dangVe=false,truocV=0,giot=0;
 function veNguoi(t){if(!cau.visible){dangVe=false;return}const dt=Math.min(.1,(t-truocV)/1000||.016);truocV=t;const k=1-Math.pow(.0005,dt),s=t/1000;giot+=dt;
- for(const p of nguoi.values()){p.nhom.visible=!p.khac;if(p.khac)continue;
+ for(const p of nguoi.values()){p.nhom.visible=!p.khac;if(p.khac)continue;datCho(p);
   p.tip.lerp(p.dTip,k);p.end.lerp(p.dEnd,k);
   const goc=V(.19,1.17,.92),giua=goc.clone().lerp(p.tip,.55);giua.y+=p.st=='fight'?.75:.2;let a=goc;
   for(let i=0;i<9;i++){const u=(i+1)/9,b=goc.clone().multiplyScalar((1-u)*(1-u)).addScaledVector(giua,2*u*(1-u)).addScaledVector(p.tip,u*u);doan(p.khuc[i],a,b);a=b}
