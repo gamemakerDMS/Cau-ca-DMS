@@ -2119,12 +2119,12 @@ const css=el('style',`
 #phong{position:fixed;right:10px;top:70px;z-index:5;width:min(300px,72vw);max-height:62vh;overflow:auto;padding:12px;border-radius:16px;background:linear-gradient(#0f1c3df0,#080d20f0);border:1px solid #d9bd7c;box-shadow:0 0 22px #ffc85c33;color:#f6ecd2;font:15px/1.4 'EB Garamond','Times New Roman',serif}
 #phong button{font-size:14px;padding:5px 10px;margin:2px}#phong .dau,#phong .hang{display:flex;justify-content:space-between;align-items:center;gap:6px}#phong .dau b{font-size:21px;letter-spacing:2px;color:#ffe9b0}
 #phong .gio{font-size:30px;text-align:center;color:#ffe9b0}#phong .log{max-height:90px;overflow:auto;margin:6px 0;opacity:.9}#phong input{box-sizing:border-box;width:100%;padding:8px;border-radius:9px;border:1px solid #d9bd7c88;background:#0005;color:#fff}
-body.thu #phong>:not(.dau){display:none}`,document.head);
+body.thu #phong>:not(.dau):not(.gio){display:none}`,document.head);
 const sanh=el('div','',document.body);sanh.id='sanh';sanh.hidden=true;
 sanh.innerHTML='<i class="trang"></i><div class="khung"><h1>Hội Câu Ao Quê</h1><p>Trời đẹp, rủ bạn ra ao ngồi câu cạnh nhau</p><input id="oTen" maxlength="16" placeholder="Tên của bạn" style="max-width:320px;margin-top:10px"><div class="the"><div class="o"><h3>Mở hội</h3><p>Tạo phòng và gửi mã cho bạn bè</p><button id="oTao" class="chinh">Tạo phòng</button></div><div class="o"><h3>Đi hội</h3><input id="oMa" inputmode="numeric" maxlength="4" placeholder="Mã 4 số"><button id="oVao" class="chinh">Vào phòng</button></div></div><p id="oBao"></p><div class="o" id="oBXH" hidden></div><button id="oBang">Bảng vàng</button><button id="oDong">Về ao một mình</button></div>';
 const kq=el('div','',document.body);kq.id='thiKQ';kq.hidden=true;
 const hop=el('div','',document.body);hop.id='phong';hop.hidden=true;
-const dau=el('div','',hop);dau.className='dau';const tieu=el('b','',dau),nhom=el('span','',dau),nutChep=el('button','Chép mã',nhom),nutThu=el('button','–',nhom),nutRa=el('button','Rời',nhom);
+const dau=el('div','',hop);dau.className='dau';const tieu=el('b','',dau),nhom=el('span','',dau),nutChep=el('button','Chép mã',nhom),nutThu=el('button','Chat',nhom),nutRa=el('button','Rời',nhom);
 const gio=el('div','',hop);gio.className='gio';const ds=el('div','',hop),nutThi=el('button','Mở hội thi 5 phút (nếu thích)',hop);nutThi.className='chinh';
 const cx=el('div','',hop),log=el('div','',hop);log.className='log';
 for(const[nhan,s]of[['Vỗ tay','vỗ tay'],['Thả đèn','thả đèn trời'],['Pháo hoa','bắn pháo hoa'],['Cười','cười nghiêng ngả']])el('button',nhan,cx).onclick=()=>{phat({t:'vui',s});vui('Bạn',s)};
@@ -2158,12 +2158,12 @@ function demGio(){const con=Math.max(0,Math.ceil((het-Date.now())/1000));gio.tex
 nutThi.onclick=()=>{if(!chu||het)return;phat({t:'thi',s:300});batThi(300)};
 
 /* người chơi khác ngồi hai bên mình */
-const CHO=()=>cam.aspect<1?[[.6,-.75],[-.6,-.75],[-1.2,-2.4],[1.2,-2.4],[0,-4]]:[[.95,-.5],[-.8,-.6],[-1.8,-1.8],[1.8,-1.8],[-2.8,-3.2]];
+const CHO=()=>cam.aspect<1?[[.85,-2],[-.85,-2],[1.9,-4.2],[-1.9,-4.2],[0,-6]]:[[1.45,-.9],[-1.45,-.9],[3.2,-2.4],[-3.2,-2.4],[0,-4.6]];
 const cau=new T.Group();cau.visible=false;sc.add(cau);
 const vl=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.8,...o}),hinh=(g,m,cha,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);cha.add(o);return o};
 /* mỗi người một sàn câu gỗ ngay trên mặt ao */
 const go2=[vl(0x9a6a3e),vl(0x7e522c)];
-const san=nhom=>{for(let i=0;i<5;i++)hinh(new T.BoxGeometry(.24,.08,1.5),go2[i%2],nhom,-.52+i*.26,.3,1.3);for(const x of[-.55,.55])for(const z of[.65,1.95])hinh(new T.CylinderGeometry(.06,.07,.9,8),go2[1],nhom,x,-.1,z)};
+const san=nhom=>{for(let i=0;i<8;i++)hinh(new T.BoxGeometry(.235,.08,2),go2[i%2],nhom,-.6+i*.25,.343,.72);for(const x of[-.66,1.22])for(const z of[-.22,1.66])hinh(new T.CylinderGeometry(.06,.07,.9,8),go2[1],nhom,x,-.1,z)};
 const chuTren=(sp,s)=>{const c=sp.material.map.image,x=c.getContext('2d');x.clearRect(0,0,512,96);x.fillStyle='#14102acc';x.fillRect(0,0,512,96);x.textAlign='center';x.fillStyle='#ffe7a8';x.font='bold 38px sans-serif';x.fillText(s[0],256,42);x.fillStyle='#fff';x.font='28px sans-serif';x.fillText(s[1],256,80);sp.material.map.needsUpdate=true};
 const bangTen=()=>{const c=document.createElement('canvas');c.width=512;c.height=96;const p=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false,transparent:true}));p.scale.set(1.6,.3,1);return p};
 const TRUC=new T.Vector3(0,1,0),doan=(o,a,b)=>{const d=b.clone().sub(a);o.position.copy(a).addScaledVector(d,.5);o.scale.y=d.length()||.001;o.quaternion.setFromUnitVectors(TRUC,d.normalize())};
@@ -2177,8 +2177,9 @@ function them(id,n){if(nguoi.has(id)||nguoi.size>=5)return;
  const phaoB=new T.Group();nhom.add(phaoB);hinh(new T.CylinderGeometry(.012,.012,.3,6),vl(0xe0241a,{emissive:0x701008}),phaoB,0,.16,0);hinh(new T.SphereGeometry(.05,10,8),vl(0xffd23a,{emissive:0x604800}),phaoB,0,0,0);
  const moiGia=new T.Group();nhom.add(moiGia);hinh(new T.SphereGeometry(.07,10,8),vl(0x5fd83a,{emissive:0x1a5008}),moiGia).scale.set(.8,.7,1.6);for(const a of[-.05,.05]){hinh(new T.SphereGeometry(.018,6,6),vl(0x111111),moiGia,a,.04,-.07);hinh(new T.BoxGeometry(.02,.01,.14),vl(0xf0c020),moiGia,a,-.02,.14)}
  const vien=hinh(new T.SphereGeometry(.045,10,8),vl(0xf4828a,{emissive:0x501820}),nhom);
- const thau=new T.Group();thau.position.set(0,1.02,.82);nhom.add(thau);hinh(new T.CylinderGeometry(.24,.16,.13,18,1,true),vl(0xc8d0d6,{metalness:.6,roughness:.3,side:T.DoubleSide}),thau);hinh(new T.CylinderGeometry(.19,.17,.05,18),vl(0xc79a55),thau,0,-.02,0);
- const muong=new T.Group();thau.add(muong);hinh(new T.CylinderGeometry(.012,.012,.3,6),vl(0x8a5a32),muong,0,.14,0).rotation.z=.3;hinh(new T.SphereGeometry(.055,8,8),vl(0xd9a577),muong,-.05,.27,0);
+ const bo_=chair.clone();bo_.visible=true;nhom.add(bo_);const thauB=bowlG.clone();thauB.visible=true;nhom.add(thauB);
+ const thau=new T.Group();thau.position.copy(BOWL);nhom.add(thau);
+ const muong=new T.Group();thau.add(muong);hinh(new T.CylinderGeometry(.009,.009,.2,6),vl(0x8a5a32),muong,.02,.09,0).rotation.z=.35;hinh(new T.SphereGeometry(.035,8,8),vl(0xd9a577),muong,-.02,.18,0);
  const bien=bangTen();bien.position.set(0,2.02,1.25);nhom.add(bien);
  const nghi={tip:V(.2,2.3,-1.6),end:V(.2,1.4,-1.6)};
  nguoi.set(id,{n,viec:'',nhom,g,mCan,khuc,day,phaoB,moiGia,vien,thau,muong,bien,st:'ready',lure:0,tip:nghi.tip.clone(),end:nghi.end.clone(),dTip:nghi.tip,dEnd:nghi.end,ca:null,caDen:0,cu:''});xep()}
@@ -2193,19 +2194,19 @@ function ve(){ds.textContent='';const dong=(n,v,id,p)=>{const h=el('div','',ds);
 /* mình đang làm gì thì gửi cho cả phòng: đầu cần, cuối dây, mồi */
 const so=v=>+v.toFixed(2),banDo=()=>S.map||0;
 function trangThai(){const e=lineG.attributes.position,v=!$('mix').hidden?'mix':st;
- return{t:'s',v,r:S.rod,b:BAIT[bait].id,m:banDo(),a:[so(tip.x),so(tip.y),so(tip.z)],c:[so(e.getX(19)),so(e.getY(19)),so(e.getZ(19))]}}
+ return{t:'s',ten:ten(),v,r:S.rod,b:BAIT[bait].id,m:banDo(),a:[so(tip.x),so(tip.y),so(tip.z)],c:[so(e.getX(19)),so(e.getY(19)),so(e.getZ(19))]}}
 const diemVao=a=>Array.isArray(a)&&a.length==3&&a.every(n=>Number.isFinite(n)&&Math.abs(n)<150)?V(...a):null;
 function nhan(p,m){const tip_=diemVao(m.a),end=diemVao(m.c),v=VIEC[m.v]?m.v:'ready';if(tip_)p.dTip=tip_;if(end)p.dEnd=end;
- const r=RODS[m.r|0]||RODS[3],b=BAIT.find(x=>x.id===m.b);p.lure=!!r.lure;p.mCan.color.set(r.col);p.khac=(m.m|0)!=banDo();
+ const r=RODS[m.r|0]||RODS[3],b=BAIT.find(x=>x.id===m.b);p.lure=!!r.lure;p.mCan.color.set(r.col);
  if(v!=p.st){const o=p.dEnd.clone().add(p.nhom.position);
-  if(!p.khac){if(v=='wait'&&p.st=='fly'){burst(o,10);splash(.12)}else if(v=='strike'){burst(o,12);splash(.2)}else if(v=='fight'){burst(o,20)}}p.st=v}
- const moi=p.lure&&b?' ('+b.n+')':'',chuoi=p.khac?'đang ở bản đồ khác':VIEC[v]+moi;if(chuoi!=p.viec){p.viec=chuoi;ve()}
+  {if(v=='wait'&&p.st=='fly'){burst(o,10);splash(.12)}else if(v=='strike'){burst(o,12);splash(.2)}else if(v=='fight'){burst(o,20)}}p.st=v}
+ const moi=p.lure&&b?' ('+b.n+')':'',chuoi=VIEC[v]+moi;if(chuoi!=p.viec){p.viec=chuoi;ve()}
  if(p.cu!=p.n+chuoi){p.cu=p.n+chuoi;chuTren(p.bien,[p.n,chuoi])}}
 function choThayCa(p,f,kg){if(p.ca)p.nhom.remove(p.ca);p.ca=makeFish(f);const k=new T.Box3().setFromObject(p.ca).getSize(new T.Vector3()),dai=clamp(.6+kg*.18,.7,1.5);p.ca.scale.setScalar(dai/(Math.max(k.x,k.y,k.z)||1));p.ca.position.set(0,1.45,.25);p.nhom.add(p.ca);p.caDen=performance.now()+6000}
 
 let dangVe=false,truocV=0,giot=0;
 function veNguoi(t){if(!cau.visible){dangVe=false;return}const dt=Math.min(.1,(t-truocV)/1000||.016);truocV=t;const k=1-Math.pow(.0005,dt),s=t/1000;giot+=dt;
- for(const p of nguoi.values()){p.nhom.visible=!p.khac;if(p.khac)continue;datCho(p);
+ for(const p of nguoi.values()){datCho(p);
   p.tip.lerp(p.dTip,k);p.end.lerp(p.dEnd,k);
   const goc=V(.19,1.17,.92),giua=goc.clone().lerp(p.tip,.55);giua.y+=p.st=='fight'?.75:.2;let a=goc;
   for(let i=0;i<9;i++){const u=(i+1)/9,b=goc.clone().multiplyScalar((1-u)*(1-u)).addScaledVector(giua,2*u*(1-u)).addScaledVector(p.tip,u*u);doan(p.khuc[i],a,b);a=b}
@@ -2229,7 +2230,7 @@ function moKenh(url,chuDe,cid,diChuc,nhanTin,mat){return new Promise((ok,loi)=>{
  let ws,xong=false,bo=new Uint8Array(0),nhip=0,dong=false;
  try{ws=new WebSocket(url,'mqtt')}catch(e){loi(e);return}ws.binaryType='arraybuffer';
  const hong=()=>{clearInterval(nhip);clearTimeout(han);if(dong)return;dong=true;try{ws.close()}catch(e){}if(xong)mat();else loi(new Error('mang'))};
- const han=setTimeout(hong,7000);
+ const han=setTimeout(hong,20000);
  const gui=m=>{if(ws.readyState==1)ws.send(goi(0x30,[...chuoi(chuDe),...ma8.encode(JSON.stringify(m))]))};
  ws.onopen=()=>ws.send(goi(0x10,[...chuoi('MQTT'),4,0x06,0,30,...chuoi(cid),...chuoi(chuDe),...chuoi(JSON.stringify(diChuc))]));
  ws.onerror=ws.onclose=hong;
@@ -2246,7 +2247,7 @@ function xuLy(m){const id=sach(m.id,40);if(!id||id==toi||!peer)return;
   if(moi&&nguoi.has(id))ghi(sach(m.ten,16)+(m.t=='vao'?' đã vào phòng.':' đang ở trong phòng.'));
   if(m.t=='vao'){peer.gui({t:'co',id:toi,ten:ten(),chu});if(chu&&het)peer.gui({t:'thi',id:toi,s:(het-Date.now())/1000})}}
  else if(m.t=='ra'){const p=nguoi.get(id);if(p){ghi(p.n+' đã rời phòng.');bo(id);if(id==chuId){chuId='';ghi('Chủ phòng đã rời. Mọi người vẫn câu tiếp được.')}}}
- else if(m.t=='s'){const p=nguoi.get(id);if(p)nhan(p,m)}
+ else if(m.t=='s'){them(id,sach(m.ten,16));const p=nguoi.get(id);if(p)nhan(p,m)}
  else if(m.t=='chat'){const p=nguoi.get(id);if(p)ghi(p.n+': '+sach(m.s,120))}
  else if(m.t=='vui'){const p=nguoi.get(id);if(p&&['vỗ tay','thả đèn trời','bắn pháo hoa','cười nghiêng ngả'].includes(m.s))vui(p.n,m.s)}
  else if(m.t=='thi'){const s=+m.s;if(!chu&&!het&&id==chuId&&s>0&&s<=300)batThi(s)}
@@ -2255,21 +2256,25 @@ const phat=m=>{if(!peer)return;m.id=toi;peer.gui(m)};
 function roi(){lanMo++;const p=peer;peer=null;chuId='';p?.dong();for(const id of[...nguoi.keys()])bo(id);hop.hidden=true;log.textContent='';tatThi();doiCanh(false)}
 nutRa.onclick=()=>roi();
 let dangMo=false;
+/* kênh tự nối lại: điện thoại chuyển app một lát vẫn quay về đúng phòng */
+async function kenhBen(url,chuDe){let hien=null,thoi=false;const id=toi,k={gui:m=>hien?.gui(m),dong(){thoi=true;hien?.dong();hien=null}};
+ const mo=()=>moKenh(url,chuDe,'aq'+id+Math.random().toString(36).slice(2,6),{t:'ra',id},xuLy,async()=>{hien=null;if(thoi)return;ghi('Mất kết nối, đang nối lại…');
+  while(!thoi){await new Promise(r=>setTimeout(r,2000));if(thoi)return;try{const n=await mo();if(thoi){n.dong();return}hien=n;hien.gui({t:'vao',id,ten:ten(),chu});ghi('Đã nối lại.');return}catch(e){}}});
+ hien=await mo();return k}
 async function moPhong(laChu,m,bao){if(dangMo)return;dangMo=true;roi();const lan=lanMo;bao('Đang kết nối…');
  toi=Math.random().toString(36).slice(2,12);chu=laChu;
  /* số đầu của mã cho biết phòng nằm ở máy chủ nào */
  const thu=laChu?MAY.map((_,i)=>i):[(+m[0]-1)];let kenh=null;
  for(const i of thu){if(!MAY[i])continue;ma=laChu?String(i+1)+String(Math.floor(100+Math.random()*900)):m;
-  try{kenh=await moKenh(MAY[i],TIEN+ma,'aq'+toi,{t:'ra',id:toi},xuLy,()=>{if(peer===kenh){roi();msg('Mất kết nối phòng. Bấm Online để vào lại.')}});break}catch(e){bao('Đang thử máy chủ khác…')}}
+  try{kenh=await kenhBen(MAY[i],TIEN+ma);break}catch(e){bao('Đang thử máy chủ khác…')}}
  dangMo=false;
  if(lan!=lanMo){kenh?.dong();return}
  if(!kenh){bao(laChu||thu.every(i=>MAY[i])?'Không kết nối được máy chủ phòng. Kiểm tra mạng, tắt trình chặn quảng cáo rồi thử lại.':'Mã phòng không đúng.');return}
  peer=kenh;kenh.gui({t:'vao',id:toi,ten:ten(),chu:laChu});
- if(!laChu){bao('Đang tìm phòng '+ma+'…');for(const hanCho=Date.now()+6000;Date.now()<hanCho&&!chuId&&peer===kenh;)await new Promise(r=>setTimeout(r,100));
+ if(!laChu){bao('Đang tìm phòng '+ma+'…');for(const hanCho=Date.now()+12000;Date.now()<hanCho&&!chuId&&peer===kenh;)await new Promise(r=>setTimeout(r,100));
   if(peer!==kenh)return;if(!chuId){roi();bao('Không có phòng '+ma+'. Xem lại mã, và chủ phòng phải đang mở game.');return}}
- hop.hidden=false;tieu.textContent=ma;ve();sanh.hidden=true;document.body.classList.remove('thu');doiCanh(true);
+ sit();hop.hidden=false;tieu.textContent=ma;ve();sanh.hidden=true;document.body.classList.add('thu');doiCanh(true);
  ghi(laChu?'Gửi mã '+ma+' cho bạn bè để cùng câu.':'Đã vào phòng '+ma+'.')}
-addEventListener('pagehide',()=>peer?.dong());
 go.onkeydown=e=>{if(e.key!='Enter')return;const s=sach(go.value,120);go.value='';go.blur();if(s){ghi(ten()+': '+s);phat({t:'chat',s})}};
 let cuoi='',lanGui=0;setInterval(()=>{if(!peer||!toi)return;const m=trangThai(),k=JSON.stringify(m);if(k!=cuoi||Date.now()-lanGui>1500){cuoi=k;lanGui=Date.now();phat(m)}},150);
 
